@@ -5,7 +5,15 @@ import { fileURLToPath } from "node:url";
 const line =
   "I set my alarm across the room, sleepwalked over, tucked it in, and whispered, 'You tried your best.'";
 
-if (line.length < 1 || line.length > 120 || line.trim().length === 0) {
+// Gate: entry must be 1-120 chars, single line, no leading/trailing
+// whitespace, and not whitespace-only — fail fast before writing output.
+if (
+  line.length < 1 ||
+  line.length > 120 ||
+  line.trim().length === 0 ||
+  line !== line.trim() ||
+  /[\r\n]/.test(line)
+) {
   throw new Error(`Entry must be 1-120 non-whitespace characters; got ${line.length}.`);
 }
 
